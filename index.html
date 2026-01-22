@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustMetrix Prototype - Design Ethics Study</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .designs-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .design-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            width: 320px;
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .design-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .design-card.engaging {
+            border-top: 4px solid #4CAF50;
+        }
+
+        .design-card.honest {
+            border-top: 4px solid #607D8B;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+
+        .card-features {
+            list-style: none;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .card-features li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+        }
+
+        .design-card.engaging .card-features li::before {
+            color: #4CAF50;
+        }
+
+        .design-card.honest .card-features li::before {
+            color: #607D8B;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .design-card.engaging .view-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .design-card.honest .view-btn {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        .design-card:hover .view-btn {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            max-width: 500px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .comparison-note {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .comparison-note h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .comparison-note p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 32px;
+            }
+            
+            .designs-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .design-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">⚖️</div>
+        <h1>TrustMetrix Prototype</h1>
+        <p class="subtitle">A Design Ethics Case Study</p>
+        
+        <p class="description">
+            This prototype demonstrates how the same social credit scoring system can be presented 
+            in two radically different ways — one designed to maximize engagement through gamification, 
+            and one designed to maximize transparency and informed consent.
+        </p>
+
+        <div class="comparison-note">
+            <h3>💡 What to Notice</h3>
+            <p>
+                Both designs display the <strong>same data</strong> about the same user (Sarah Chen, Score: 724). 
+                Compare how each design makes you <em>feel</em> about the scoring system, and which one 
+                helps you understand the real implications.
+            </p>
+        </div>
+
+        <div class="designs-container">
+            <a href="design-a-engaging/index.html" class="design-card engaging">
+                <div class="card-icon">🎮</div>
+                <h2 class="card-title">Design A: Engaging</h2>
+                <p class="card-subtitle">TrustMetrix Pro</p>
+                <p class="card-description">
+                    A gamified, colorful interface designed to maximize user engagement 
+                    and make the scoring system feel rewarding and fun.
+                </p>
+                <ul class="card-features">
+                    <li>Celebratory animations</li>
+                    <li>Achievement badges & streaks</li>
+                    <li>Social leaderboard</li>
+                    <li>Daily challenges</li>
+                    <li>Gamification mechanics</li>
+                </ul>
+                <span class="view-btn">View Engaging Design →</span>
+            </a>
+
+            <a href="design-b-honest/index.html" class="design-card honest">
+                <div class="card-icon">📋</div>
+                <h2 class="card-title">Design B: Honest</h2>
+                <p class="card-subtitle">TrustMetrix Clear</p>
+                <p class="card-description">
+                    A minimal, transparent interface designed to clearly communicate 
+                    the implications and give users control over their data.
+                </p>
+                <ul class="card-features">
+                    <li>Plain data presentation</li>
+                    <li>Warning notices</li>
+                    <li>Opt-out controls</li>
+                    <li>Data transparency</li>
+                    <li>User rights prominent</li>
+                </ul>
+                <span class="view-btn">View Honest Design →</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Academic Project</strong></p>
+            <p>
+                This is a fictional prototype created for educational purposes to explore 
+                design ethics in technology. TrustMetrix is not a real product or service.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

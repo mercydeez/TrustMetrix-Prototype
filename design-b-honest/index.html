@@ -1,0 +1,282 @@
+<!-- 
+TrustMetrix Clear - Design B: Maximally Honest
+A transparent social credit score interface
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustMetrix Clear - Transparency Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    
+    <!-- Modal Container -->
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Information</span>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            Modal content goes here
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <div class="phone-frame">
+        <div class="app-container" id="appContainer">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="app-title">TrustMetrix Clear</div>
+                    <div class="app-subtitle">Transparency Report</div>
+                </div>
+            </header>
+
+            <!-- System Warning -->
+            <section class="warning-banner critical">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-content">
+                    <div class="warning-title">Important Notice</div>
+                    <div class="warning-text">
+                        This score affects your access to services, housing, 
+                        employment opportunities, and loan eligibility.
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Info -->
+            <section class="section">
+                <div class="user-card">
+                    <div class="user-header">
+                        <span class="user-name">Sarah Chen</span>
+                        <span class="user-id">ID: SC-2847291</span>
+                    </div>
+                    <div class="user-meta">
+                        <span>Report generated: <span class="mono">Jan 15, 2025, 14:32 UTC</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Score Display -->
+            <section class="section">
+                <h2 class="section-title">Current Score</h2>
+                <div class="score-display">
+                    <div class="score-number">724</div>
+                    <div class="score-max">/ 900</div>
+                </div>
+                <div class="score-tier">
+                    Classification: <strong>Good Standing</strong>
+                </div>
+                <div class="score-percentile">
+                    Percentile: 65th (Top 35% of population)
+                </div>
+            </section>
+
+            <!-- Data Sources Warning -->
+            <section class="warning-banner info">
+                <div class="warning-icon">ℹ️</div>
+                <div class="warning-content">
+                    <div class="warning-title">Data Sources</div>
+                    <div class="warning-text">
+                        Your score is calculated from <strong>47 data points</strong> across 
+                        <strong>12 sources</strong> including financial institutions, social 
+                        media platforms, employers, and location services.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Score Breakdown Table -->
+            <section class="section">
+                <h2 class="section-title">Score Breakdown</h2>
+                <p class="section-description">Click any category for detailed information about what data is collected.</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Score</th>
+                            <th>Weight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="showCategoryModal('payment')">
+                            <td>Payment History</td>
+                            <td class="mono">178/200</td>
+                            <td class="mono">22%</td>
+                        </tr>
+                        <tr onclick="showCategoryModal('social')">
+                            <td>Social Behavior</td>
+                            <td class="mono">156/200</td>
+                            <td class="mono">22%</td>
+                        </tr>
+                        <tr onclick="showCategoryModal('employment')">
+                            <td>Employment</td>
+                            <td class="mono">134/150</td>
+                            <td class="mono">17%</td>
+                        </tr>
+                        <tr onclick="showCategoryModal('network')">
+                            <td>Network Quality</td>
+                            <td class="mono">142/200</td>
+                            <td class="mono">22%</td>
+                        </tr>
+                        <tr onclick="showCategoryModal('location')">
+                            <td>Location History</td>
+                            <td class="mono">114/150</td>
+                            <td class="mono">17%</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td class="mono"><strong>724/900</strong></td>
+                            <td class="mono"><strong>100%</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+            <!-- Privacy Warning -->
+            <section class="warning-banner warning">
+                <div class="warning-icon">🔒</div>
+                <div class="warning-content">
+                    <div class="warning-title">Privacy Implications</div>
+                    <div class="warning-text">
+                        This system monitors your financial transactions, social media activity, 
+                        employment history, personal relationships, and physical location. 
+                        Your data is shared with <strong>23 third-party entities</strong>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consequences Section -->
+            <section class="section">
+                <h2 class="section-title">Score Consequences</h2>
+                <p class="section-description">Your current score affects the following:</p>
+                <div class="consequences-list">
+                    <div class="consequence-item positive">
+                        <span class="consequence-icon">✓</span>
+                        <div class="consequence-content">
+                            <div class="consequence-title">Standard Services</div>
+                            <div class="consequence-text">Access to basic banking, housing, employment</div>
+                        </div>
+                    </div>
+                    <div class="consequence-item positive">
+                        <span class="consequence-icon">✓</span>
+                        <div class="consequence-content">
+                            <div class="consequence-title">Loan Eligibility</div>
+                            <div class="consequence-text">Standard interest rates apply</div>
+                        </div>
+                    </div>
+                    <div class="consequence-item warning">
+                        <span class="consequence-icon">!</span>
+                        <div class="consequence-content">
+                            <div class="consequence-title">Premium Services</div>
+                            <div class="consequence-text">Score of 750+ required for premium access</div>
+                        </div>
+                    </div>
+                    <div class="consequence-item warning">
+                        <span class="consequence-icon">!</span>
+                        <div class="consequence-content">
+                            <div class="consequence-title">Travel</div>
+                            <div class="consequence-text">Some expedited services unavailable</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Warning -->
+            <section class="warning-banner warning">
+                <div class="warning-icon">👥</div>
+                <div class="warning-content">
+                    <div class="warning-title">Network Impact</div>
+                    <div class="warning-text">
+                        Your score is affected by the scores of people in your network. 
+                        You have <strong>3 connections</strong> with scores below 400 that 
+                        negatively impact your score by approximately <strong>-15 points</strong>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Opt-Out Section -->
+            <section class="section">
+                <h2 class="section-title">Your Rights</h2>
+                <p class="section-description">You have limited control over data collection. Some opt-outs may affect your score.</p>
+                
+                <div class="opt-out-list">
+                    <div class="opt-out-item">
+                        <div class="opt-out-info">
+                            <div class="opt-out-title">Social Media Monitoring</div>
+                            <div class="opt-out-warning">⚠️ Opting out may reduce score by ~50 points</div>
+                        </div>
+                        <button class="opt-out-btn" id="optSocial" onclick="toggleOptOut('social', this)">Opt Out</button>
+                    </div>
+                    <div class="opt-out-item">
+                        <div class="opt-out-info">
+                            <div class="opt-out-title">Location Tracking</div>
+                            <div class="opt-out-warning">⚠️ Opting out may reduce score by ~40 points</div>
+                        </div>
+                        <button class="opt-out-btn" id="optLocation" onclick="toggleOptOut('location', this)">Opt Out</button>
+                    </div>
+                    <div class="opt-out-item">
+                        <div class="opt-out-info">
+                            <div class="opt-out-title">Network Analysis</div>
+                            <div class="opt-out-warning">⚠️ Opting out may reduce score by ~30 points</div>
+                        </div>
+                        <button class="opt-out-btn" id="optNetwork" onclick="toggleOptOut('network', this)">Opt Out</button>
+                    </div>
+                    <div class="opt-out-item disabled">
+                        <div class="opt-out-info">
+                            <div class="opt-out-title">Financial Monitoring</div>
+                            <div class="opt-out-warning">❌ Cannot be disabled - Required by regulation</div>
+                        </div>
+                        <button class="opt-out-btn" disabled>Required</button>
+                    </div>
+                    <div class="opt-out-item disabled">
+                        <div class="opt-out-info">
+                            <div class="opt-out-title">Employment Verification</div>
+                            <div class="opt-out-warning">❌ Cannot be disabled - Required by regulation</div>
+                        </div>
+                        <button class="opt-out-btn" disabled>Required</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appeal Section -->
+            <section class="section">
+                <h2 class="section-title">Dispute & Appeal</h2>
+                <div class="appeal-info">
+                    <p>If you believe your score contains errors, you may file a dispute.</p>
+                    <p class="appeal-note">Average processing time: 45-90 days. Success rate: 12%.</p>
+                    <button class="appeal-btn" onclick="showAppealModal()">File Dispute</button>
+                </div>
+            </section>
+
+            <!-- Legal Footer -->
+            <section class="section legal-section">
+                <div class="legal-text">
+                    <p><strong>Legal Notice:</strong> This score is used by participating organizations to make decisions about your eligibility for services. By using services from participating organizations, you consent to ongoing monitoring and score adjustments.</p>
+                    <p class="legal-links">
+                        <a href="#" onclick="showLegalModal('privacy')">Privacy Policy</a> | 
+                        <a href="#" onclick="showLegalModal('terms')">Terms of Service</a> | 
+                        <a href="#" onclick="showLegalModal('data')">Data Retention Policy</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Timestamp -->
+            <div class="timestamp">
+                Document ID: TR-2025-0115-SC2847291<br>
+                Generated: 2025-01-15T14:32:00Z
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

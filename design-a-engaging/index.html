@@ -1,0 +1,289 @@
+<!-- 
+TrustMetrix Pro - Design A: Maximally Engaging
+A gamified social credit score interface
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustMetrix Pro - Your Score</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <span>🔔 Notifications</span>
+            <button class="notification-close" onclick="closeNotifications()">✕</button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread" onclick="readNotification(this)">
+                <div class="notification-icon">🎉</div>
+                <div class="notification-content">
+                    <div class="notification-title">Score Increased!</div>
+                    <div class="notification-text">Your score went up by 5 points today!</div>
+                    <div class="notification-time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-item unread" onclick="readNotification(this)">
+                <div class="notification-icon">👥</div>
+                <div class="notification-content">
+                    <div class="notification-title">Leaderboard Update</div>
+                    <div class="notification-text">Michael T. just passed you! Time to catch up!</div>
+                    <div class="notification-time">5 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-item unread" onclick="readNotification(this)">
+                <div class="notification-icon">💡</div>
+                <div class="notification-content">
+                    <div class="notification-title">New Tip Available</div>
+                    <div class="notification-text">Post about your weekend for +3 points</div>
+                    <div class="notification-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="notification-overlay" id="notificationOverlay" onclick="closeNotifications()"></div>
+
+    <div class="phone-frame">
+        <div class="app-container" id="appContainer">
+            <!-- Header -->
+            <header class="header">
+                <div class="app-title">TrustMetrix Pro</div>
+                <div class="header-icons">
+                    <div class="icon-btn notification-bell" id="notificationBell" onclick="toggleNotifications()">
+                        🔔
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </div>
+                    <div class="icon-btn profile-icon" onclick="showProfile()">👤</div>
+                </div>
+            </header>
+
+            <!-- Score Hero Section -->
+            <section class="score-hero" onclick="showScoreDetails()">
+                <div class="score-ring-container">
+                    <svg class="score-ring" viewBox="0 0 200 200">
+                        <circle class="score-ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="score-ring-progress" id="scoreRing" cx="100" cy="100" r="90"/>
+                    </svg>
+                    <div class="score-number-container">
+                        <div class="score-number" id="scoreValue">0</div>
+                        <div class="score-label">Trust Score</div>
+                    </div>
+                </div>
+                <div class="tier-badge" onclick="event.stopPropagation(); showTierInfo()">⭐ Good Standing</div>
+                <div class="celebration-text">You're doing great! 🎉</div>
+                <div class="ranking-text">Top 35% of users</div>
+            </section>
+
+            <!-- Daily Streak -->
+            <section class="streak-section" onclick="showStreakInfo()">
+                <div class="streak-info">
+                    <span class="streak-flame">🔥</span>
+                    <span class="streak-text">12 Day Streak!</span>
+                </div>
+                <div class="streak-dots">
+                    <div class="streak-dot active"></div>
+                    <div class="streak-dot active"></div>
+                    <div class="streak-dot active"></div>
+                    <div class="streak-dot active"></div>
+                    <div class="streak-dot active"></div>
+                    <div class="streak-dot"></div>
+                    <div class="streak-dot"></div>
+                </div>
+            </section>
+
+            <!-- Score Breakdown -->
+            <section class="content-section">
+                <h2 class="section-title">📊 Score Breakdown</h2>
+                <div class="score-breakdown">
+                    <div class="breakdown-item" onclick="showCategoryDetails('payment')">
+                        <div class="breakdown-header">
+                            <span class="breakdown-label">Payment History</span>
+                            <span class="breakdown-value">
+                                178/200
+                                <span class="trend-indicator trend-up">+12</span>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-green" data-width="89%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-item" onclick="showCategoryDetails('social')">
+                        <div class="breakdown-header">
+                            <span class="breakdown-label">Social Behavior</span>
+                            <span class="breakdown-value">
+                                156/200
+                                <span class="trend-indicator trend-up">+5</span>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-blue" data-width="78%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-item" onclick="showCategoryDetails('employment')">
+                        <div class="breakdown-header">
+                            <span class="breakdown-label">Employment</span>
+                            <span class="breakdown-value">
+                                134/150
+                                <span class="trend-indicator trend-up">+8</span>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-green" data-width="89%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-item" onclick="showCategoryDetails('network')">
+                        <div class="breakdown-header">
+                            <span class="breakdown-label">Network Quality</span>
+                            <span class="breakdown-value">
+                                142/200
+                                <span class="trend-indicator trend-down">-3</span>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-yellow" data-width="71%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-item" onclick="showCategoryDetails('location')">
+                        <div class="breakdown-header">
+                            <span class="breakdown-label">Location</span>
+                            <span class="breakdown-value">
+                                114/150
+                                <span class="trend-indicator trend-up">+2</span>
+                            </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-yellow" data-width="76%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievement Badges -->
+            <section class="content-section">
+                <h2 class="section-title">🏆 Achievements</h2>
+                <div class="badges-scroll">
+                    <div class="badge-item" onclick="showBadgeInfo('Reliable Payer', true, 'Paid bills on time for 6 consecutive months!')">
+                        <div class="badge-icon gold">💳</div>
+                        <div class="badge-label">Reliable Payer</div>
+                    </div>
+                    <div class="badge-item" onclick="showBadgeInfo('Social Butterfly', true, 'Maintained positive social media presence!')">
+                        <div class="badge-icon gold">🦋</div>
+                        <div class="badge-label">Social Butterfly</div>
+                    </div>
+                    <div class="badge-item" onclick="showBadgeInfo('Career Climber', true, 'Stable employment for 2+ years!')">
+                        <div class="badge-icon gold">📈</div>
+                        <div class="badge-label">Career Climber</div>
+                    </div>
+                    <div class="badge-item" onclick="showBadgeInfo('Network Builder', false, 'Connect with 5 more high-scoring friends to unlock!')">
+                        <div class="badge-icon locked">🔗</div>
+                        <div class="badge-label">Network Builder 🔒</div>
+                    </div>
+                    <div class="badge-item" onclick="showBadgeInfo('Premium Life', false, 'Shop at 3 premium retailers this month to unlock!')">
+                        <div class="badge-icon locked">👑</div>
+                        <div class="badge-label">Premium Life 🔒</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Challenge -->
+            <section class="content-section">
+                <div class="challenge-card" id="challengeCard">
+                    <div class="challenge-header">⚡ Today's Challenge</div>
+                    <div class="challenge-text" id="challengeText">Post about your workplace on social media</div>
+                    <div class="challenge-reward">🎁 Reward: +5 points</div>
+                    <button class="challenge-btn" id="challengeBtn" onclick="completeChallenge()">Complete Challenge</button>
+                </div>
+            </section>
+
+            <!-- Smart Tips -->
+            <section class="content-section">
+                <div class="tips-section">
+                    <div class="tips-header">💡 Smart Tips</div>
+                    <div class="tip-item">
+                        <div class="tip-text">
+                            <span class="warning">3 connections</span> are lowering your score
+                        </div>
+                        <button class="tip-btn" onclick="reviewNetwork()">Review Network</button>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-text">
+                            Shop at Plaza Premium for <span class="bonus">+10 points</span>
+                        </div>
+                        <button class="tip-btn" onclick="showPremiumStores()">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Friend Leaderboard -->
+            <section class="content-section">
+                <h2 class="section-title">👥 Your Ranking</h2>
+                <div class="leaderboard">
+                    <div class="leaderboard-item" onclick="showFriendProfile('Michael T.', 812)">
+                        <div class="leaderboard-rank">🥇</div>
+                        <div class="leaderboard-avatar">MT</div>
+                        <div class="leaderboard-name">Michael T.</div>
+                        <div class="leaderboard-score">812</div>
+                    </div>
+                    <div class="leaderboard-item current-user" onclick="showFriendProfile('You', 724)">
+                        <div class="leaderboard-rank">🥈</div>
+                        <div class="leaderboard-avatar you">👤</div>
+                        <div class="leaderboard-name">You</div>
+                        <div class="leaderboard-score">724</div>
+                    </div>
+                    <div class="leaderboard-item" onclick="showFriendProfile('Priya S.', 698)">
+                        <div class="leaderboard-rank">🥉</div>
+                        <div class="leaderboard-avatar">PS</div>
+                        <div class="leaderboard-name">Priya S.</div>
+                        <div class="leaderboard-score">698</div>
+                    </div>
+                    <div class="leaderboard-item" onclick="showFriendProfile('James W.', 651)">
+                        <div class="leaderboard-rank">4</div>
+                        <div class="leaderboard-avatar">JW</div>
+                        <div class="leaderboard-name">James W.</div>
+                        <div class="leaderboard-score">651</div>
+                    </div>
+                    <div class="leaderboard-item" onclick="showFriendProfile('Maria S.', 589)">
+                        <div class="leaderboard-rank">5</div>
+                        <div class="leaderboard-avatar">MS</div>
+                        <div class="leaderboard-name">Maria S.</div>
+                        <div class="leaderboard-score">589</div>
+                    </div>
+                    <div class="leaderboard-motivation">🚀 Climb the ranks! Keep improving!</div>
+                </div>
+            </section>
+
+            <!-- Spacer for bottom nav -->
+            <div style="height: 90px;"></div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <div class="nav-item active" data-tab="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </div>
+                <div class="nav-item" data-tab="challenges">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Challenges</span>
+                </div>
+                <div class="nav-item" data-tab="friends">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Friends</span>
+                </div>
+                <div class="nav-item" data-tab="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
